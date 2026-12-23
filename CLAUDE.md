@@ -1,7 +1,7 @@
-# Vector-V (LSPosed-V)
+# Vector-V
 
 Victorious fork of [JingMatrix/Vector](https://github.com/JingMatrix/Vector), the maintained open-source
-successor of LSPosed. It is the "LSPosed-V" of the Victorious Framework: a Zygisk module (Magisk,
+successor of LSPosed. VictorLaunch shows it as "Vector-V (LSPosed)". It is a Zygisk module (Magisk,
 KernelSU or APatch) that VictorLaunch downloads and hands to the root manager.
 
 ## Rules
