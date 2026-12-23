@@ -43,6 +43,9 @@ internal class StoreApi(
     private val gson: Gson = Gson(),
     private val site: String = "https://modules.lsposed.org/",
     private val mirror: String = "https://backup.modules.lsposed.org/",
+    // Victorious fork: a third, small source in the mirror's `modules.json` format. It only adds
+    // modules the public catalogue does not list, so it can never shadow or replace one of them.
+    private val victorious: String = VICTORIOUS_FEED,
 ) {
 
     /**
@@ -135,6 +138,7 @@ internal class StoreApi(
             return null
         }
         if (number > 1 || complete) logI("store: site read to page $number of $pageCount")
+        mergeVictorious(modules, cacheControl)
         return StoreCatalog(usable(modules.values), loaded = true, loadedAtMillis = loadedAtMillis)
     }
 
@@ -165,6 +169,20 @@ internal class StoreApi(
             // the fallback path and only there.
             StoreCatalog(parsed, loaded = true, loadedAtMillis = response.receivedResponseAtMillis)
         }
+    }
+
+    /**
+     * Victorious fork: adds the Victorious feed's modules under names the public catalogue does not
+     * use. The feed failing, or being empty, leaves the catalogue exactly as it was.
+     */
+    private fun mergeVictorious(modules: MutableMap<String, OnlineModule>, cacheControl: CacheControl) {
+        val url = victorious + "modules.json"
+        val extra = fetch(url, cacheControl) { response -> usable(parseSnapshot(response)) } ?: return
+        var added = 0
+        for (module in extra) {
+            if (modules.putIfAbsent(module.name, module) == null) added++
+        }
+        if (extra.isNotEmpty()) logI("store: $added of ${extra.size} modules added from $url")
     }
 
     private class Page(
@@ -269,6 +287,9 @@ internal class StoreApi(
     companion object {
         /** Pages read together past the first, where the walk expects to stop early. */
         const val READ_AHEAD = 4
+
+        /** Victorious fork: where the Victorious module feed lives. See victorious/feed/README.md. */
+        const val VICTORIOUS_FEED = "https://raw.githubusercontent.com/Victorious93/Vector-V/master/victorious/feed/"
 
         /** Well past what the index needs; beyond it a `pageCount` is a mistake, not a list. */
         const val MAX_PAGES = 200
