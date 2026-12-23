@@ -1,3 +1,9 @@
+> [!NOTE]
+> **Vector-V** is the Victorious Framework's fork of [JingMatrix/Vector](https://github.com/JingMatrix/Vector),
+> the LSPosed-style framework that VictorLaunch installs. All credit for the framework goes to JingMatrix, the LSPosed
+> developers and rovo89's original Xposed. Licensed GPL-3.0, like upstream. Builds from this fork are
+> not official Vector or LSPosed releases.
+
 <div align="center">
 
 # Vector Framework

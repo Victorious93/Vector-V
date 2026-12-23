@@ -1,5 +1,9 @@
 name: Core
 
+# Victorious fork: the three publish steps below run only when the repository variable
+# PUBLISH_RELEASES is 'true'. It is unset on purpose, so pushes and tags build artifacts but put
+# nothing on the public Releases page until the owner turns publishing on.
+
 on:
   workflow_dispatch:
   push:
@@ -186,7 +190,7 @@ jobs:
       # under a GitHub H1 the release page shows. The changelog itself carries no title line — the
       # manager renders it beneath its own heading, so a banner there would only read twice.
       - name: Publish release
-        if: ${{ success() && github.ref_type == 'tag' && startsWith(github.ref_name, 'v') }}
+        if: ${{ success() && vars.PUBLISH_RELEASES == 'true' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v') }}
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -217,7 +221,7 @@ jobs:
       # at the last stable tag.
       - name: Publish canary prerelease
         if: >-
-          success() &&
+          success() && vars.PUBLISH_RELEASES == 'true' &&
           (github.event_name == 'workflow_dispatch' ||
            (github.event_name == 'push' && github.ref == 'refs/heads/master'))
         env:
@@ -266,7 +270,7 @@ jobs:
       # count and therefore monotonic, rather than by date, which reruns and reverts can disorder.
       - name: Keep only the five most recent canaries
         if: >-
-          success() &&
+          success() && vars.PUBLISH_RELEASES == 'true' &&
           (github.event_name == 'workflow_dispatch' ||
            (github.event_name == 'push' && github.ref == 'refs/heads/master'))
         env:
