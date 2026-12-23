@@ -4,6 +4,8 @@
 > developers and rovo89's original Xposed. Licensed GPL-3.0, like upstream. Builds from this fork are
 > not official Vector or LSPosed releases.
 
+[Victorious integration roadmap](ROADMAP.md)
+
 <div align="center">
 
 # Vector Framework
