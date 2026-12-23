@@ -199,7 +199,9 @@ object OutputFormatter {
             ScopeCommand::class,
             ConfigCommand::class,
             DatabaseCommand::class,
-            LogCommand::class])
+            LogCommand::class,
+            // Victorious fork: see VictorLink.kt.
+            VictorLinkCommand::class])
 class Cli : Callable<Int> {
 
   @Option(
