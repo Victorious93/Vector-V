@@ -924,8 +924,11 @@ class GitHubRepository(
             .getOrDefault(0L)
 
     companion object {
-        const val OWNER = "JingMatrix"
-        const val REPO = "$OWNER/Vector"
+        // Victorious fork: updates, canaries and the activity feed come from Vector-V, so the manager
+        // never offers an upstream build signed with a different key. Upstream credit stays in the
+        // README, which links JingMatrix/Vector, and in LICENSE.
+        const val OWNER = "Victorious93"
+        const val REPO = "$OWNER/Vector-V"
         const val REPO_URL = "https://github.com/$REPO"
         const val ISSUES_URL = "$REPO_URL/issues"
         const val PULLS_URL = "$REPO_URL/pulls"
